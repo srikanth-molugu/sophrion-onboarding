@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intern Onboarding</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <img src="spvy.png" alt="Company Logo 1" class="logo" />
+    <button id="admin-login" class="admin-login-btn">Admin Login</button>
+  </header>
+
+  <!-- Landing Page -->
+  <section id="landing-page" class="landing-page page-section">
+    <button id="start-onboarding" class="start-onboarding-btn">Start Onboarding</button>
+  </section>
+
+  <!-- Intern Onboarding Form Page -->
+  <section id="intern-form-page" class="page-section hidden">
+    <div class="form-container">
+      <h2>Intern Onboarding Form</h2>
+      <form id="onboarding-form">
+        <!-- Step 1 -->
+        <div class="form-step form-step-active">
+          <h3>Step 1: Personal Information</h3>
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required />
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required />
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step">
+          <h3>Step 2: Education Details</h3>
+          <label for="institution">Institution Name</label>
+          <input type="text" id="institution" name="institution" required />
+          <label for="degree">Degree/Course</label>
+          <input type="text" id="degree" name="degree" required />
+          <label for="gradYear">Graduation Year</label>
+          <input type="number" id="gradYear" name="gradYear" min="1900" max="2100" required />
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step">
+          <h3>Step 3: Experience and Skills</h3>
+          <label for="experience">Experience (optional)</label>
+          <textarea id="experience" name="experience"></textarea>
+          <label for="skills">Skills (comma separated)</label>
+          <input type="text" id="skills" name="skills" />
+        </div>
+
+        <!-- Step 4 -->
+        <div class="form-step">
+          <h3>Step 4: Emergency Contact</h3>
+          <label for="emergencyName">Contact Name</label>
+          <input type="text" id="emergencyName" name="emergencyName" required />
+
+          <label for="emergencyRelation">Relationship</label>
+          <input type="text" id="emergencyRelation" name="emergencyRelation" required />
+
+          <label for="emergencyPhone">Phone Number</label>
+          <input type="tel" id="emergencyPhone" name="emergencyPhone" required />
+        </div>
+
+        <!-- Step 5 -->
+        <div class="form-step">
+          <h3>Step 5: Document Links</h3>
+          <p>Please paste links (Google Drive, OneDrive, etc.)</p>
+
+          <label for="photoLink">Profile Photo</label>
+          <input type="url" id="photoLink" name="photoLink" placeholder="Paste link" required />
+
+          <label for="govIdLink">Government ID</label>
+          <input type="url" id="govIdLink" name="govIdLink" placeholder="Paste link" required />
+
+          <label for="panLink">PAN Card</label>
+          <input type="url" id="panLink" name="panLink" placeholder="Paste link" required />
+
+          <label for="eduCertLink">Highest Education Certificate</label>
+          <input type="url" id="eduCertLink" name="eduCertLink" placeholder="Paste link" required />
+        </div>
+
+        <!-- Navigation -->
+        <div class="form-navigation">
+          <button type="button" id="prev-btn" disabled>Previous</button>
+          <button type="button" id="next-btn">Next</button>
+          <button type="submit" id="submit-btn" class="hidden">Submit</button>
+        </div>
+      </form>
+      <div id="success-toast" class="toast hidden">Application Submitted!</div>
+    </div>
+  </section>
+
+  <!-- Admin Login Page -->
+  <section id="admin-login-page" class="page-section hidden">
+    <div class="form-container small">
+      <h2>Admin Login</h2>
+      <form id="admin-login-form">
+        <label for="adminEmail">Email</label>
+        <input type="email" id="adminEmail" required />
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" required />
+        <button type="submit">Login</button>
+      </form>
+      <p id="login-error" class="error hidden">Invalid credentials</p>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <section id="admin-dashboard" class="page-section hidden">
+    <div class="form-container">
+      <div class="admin-dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <button id="admin-logout" class="admin-logout-btn">Logout</button>
+      </div>
+      <table id="submissions-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>DOB</th>
+            <th>Institution</th>
+            <th>Degree</th>
+            <th>Grad Year</th>
+            <th>Experience</th>
+            <th>Skills</th>
+            <th>Emergency Contact</th>
+            <th>Photo</th>
+            <th>Gov ID</th>
+            <th>PAN</th>
+            <th>Education Cert</th>
+            <th>Status</th>
+            <th>Change Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logos">
+      <img src="Sophrion_Logo_Master.png" alt="Logo 1" class="footer-logo" />
+      <img src="vynedam.png" alt="Logo 2" class="footer-logo" />
+    </div>
+    <p>&copy; 2025 Sophrion and Vynedam. All Rights Reserved.</p>
+    <p>Address:  Hyderabad, India</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
