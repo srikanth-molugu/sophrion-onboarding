@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Pages
   const landingPage = document.getElementById('landing-page');
+  const checklistPage = document.getElementById('checklist-page');
   const internFormPage = document.getElementById('intern-form-page');
   const adminLoginPage = document.getElementById('admin-login-page');
   const adminDashboard = document.getElementById('admin-dashboard');
@@ -13,6 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const tableBody = document.querySelector('#submissions-table tbody');
   const adminLogoutBtn = document.getElementById('admin-logout');
 
+  // Checklist
+  const checklistForm = document.getElementById('onboardingChecklist');
+  const proceedBtn = document.getElementById('proceed-to-form');
+
   // Intern form
   const form = document.getElementById('onboarding-form');
   const prevBtn = document.getElementById('prev-btn');
@@ -21,6 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const formSteps = document.querySelectorAll('.form-step');
   let currentStep = 0;
 
+  // Show a single page
+  function showPage(pageEl) {
+    [landingPage, checklistPage, internFormPage, adminLoginPage, adminDashboard].forEach(p => p.classList.add('hidden'));
+    pageEl.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  // Show a single form step
   function showStep(index) {
     formSteps.forEach((step, i) => step.classList.toggle('form-step-active', i === index));
     prevBtn.disabled = (index === 0);
@@ -33,20 +46,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function showPage(pageEl) {
-    [landingPage, internFormPage, adminLoginPage, adminDashboard].forEach(p => p.classList.add('hidden'));
-    pageEl.classList.remove('hidden');
-    window.scrollTo(0, 0);
-  }
-
-  // Navigation
+  // Landing → Checklist
   startOnboardingBtn.addEventListener('click', () => {
+    showPage(checklistPage);
+    // Initially hide proceed button
+    proceedBtn.classList.add('hidden');
+  });
+
+  // Enable Proceed button when all checklist items are checked
+  checklistForm.addEventListener('change', () => {
+    const total = checklistForm.querySelectorAll('input[type="checkbox"]').length;
+    const checked = checklistForm.querySelectorAll('input[type="checkbox"]:checked').length;
+    proceedBtn.classList.toggle('hidden', checked !== total);
+  });
+
+  // Proceed to form
+  proceedBtn.addEventListener('click', () => {
     showPage(internFormPage);
     showStep(0);
   });
-  adminLoginBtn.addEventListener('click', () => showPage(adminLoginPage));
 
   // Admin login
+  adminLoginBtn.addEventListener('click', () => showPage(adminLoginPage));
+
   adminLoginForm.addEventListener('submit', e => {
     e.preventDefault();
     const email = document.getElementById('adminEmail').value.trim();

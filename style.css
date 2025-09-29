@@ -1,6 +1,13 @@
 /* Utility */
 .hidden { display: none !important; }
-.page-section { min-height: calc(100vh - 80px); display: flex; justify-content: center; align-items: center; }
+.page-section {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;  /* horizontal center */
+  align-items: center;      /* vertical center */
+  padding: 20px;
+  box-sizing: border-box;
+}
 
 /* Background cosmic theme */
 body {
@@ -47,8 +54,11 @@ body::before {
   color: white;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  margin-top: 2rem;
 }
-.start-onboarding-btn:hover { background: linear-gradient(135deg, #3b6db0, #005fa3); }
+.start-onboarding-btn:hover {
+  background: linear-gradient(135deg, #3b6db0, #005fa3);
+}
 .admin-login-btn {
   padding: 10px 20px;
   border: none;
@@ -59,19 +69,27 @@ body::before {
 }
 .admin-login-btn:hover { background: #444; }
 
-/* Form Container */
-.form-container {
+/* Form / Checklist Container */
+.form-container, #checklist-page {
   max-width: 700px;
-  width: 90%;
+  width: 100%;
   background: rgba(255,255,255,0.05);
   backdrop-filter: blur(10px);
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   color: #fff;
+  margin: 0 auto;
 }
-.form-container h2, .form-container h3 { color: #fff; }
 
+/* Headings */
+.form-container h2, .form-container h3,
+#checklist-page h1, #checklist-page h2 {
+  color: #fff;
+  text-align: center;
+}
+
+/* Labels & Inputs */
 label { display: block; margin: 1rem 0 0.5rem; font-weight: bold; }
 input, textarea {
   width: 100%;
@@ -112,6 +130,55 @@ button {
 #prev-btn:disabled { background: #555; cursor: not-allowed; }
 #prev-btn:hover:not(:disabled), #next-btn:hover, #submit-btn:hover {
   background: #3b6db0;
+}
+
+/* Checklist */
+#checklist-page ul {
+  list-style: none; /* remove default bullets */
+  padding-left: 0;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+#checklist-page li {
+  display: flex;           /* align checkbox and text horizontally */
+  align-items: center;     /* vertical alignment */
+  margin-bottom: 0.75rem;  /* spacing between items */
+  font-size: 1rem;
+  color: #fff;
+}
+
+#checklist-page li input[type="checkbox"] {
+  margin-right: 0.8rem;   /* space between checkbox and text */
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;          /* keep checkbox size fixed */
+}
+
+#checklist-page li label {
+  margin: 0;
+  cursor: pointer;
+}
+
+#proceed-to-form {
+  margin-top: 2rem;
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4a90e2, #007acc);
+  color: white;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}
+#proceed-to-form:hover {
+  background: linear-gradient(135deg, #3b6db0, #005fa3);
+}
+#proceed-to-form:disabled {
+  background: #555;
+  cursor: not-allowed;
 }
 
 /* Toast */

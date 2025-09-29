@@ -18,12 +18,126 @@
     <button id="start-onboarding" class="start-onboarding-btn">Start Onboarding</button>
   </section>
 
+  <!-- Internship Onboarding Checklist Section -->
+  <section id="checklist-page" class="page-section hidden">
+      <div class="form-container" style="content: center;">
+    <div class="max-w-4xl mx-auto p-6 bg-white rounded-2xl shadow-md">
+      <h1 class="text-3xl font-bold mb-4 text-center">Internship Onboarding Checklist</h1>
+      <p class="text-gray-700 mb-6 text-center">Complete these steps before starting your internship with Sophrion & Vynedam.</p>
+
+      <form id="onboardingChecklist" class="space-y-6">
+        <!-- Checklist Sections -->
+        <!-- Section 1: Internship Agreement -->
+        <div>
+          <h2 class="text-xl font-semibold mb-2">1. Internship Agreement</h2>
+          <ul class="list-disc ml-6 space-y-1 text-gray-800">
+            <li><label><input type="checkbox" class="mr-2">Read and understand the Internship Policy Handbook</label></li>
+            <li><label><input type="checkbox" class="mr-2">Sign the Internship Agreement</label></li>
+          </ul>
+        </div>
+        <!-- Section 2: NDA & Intellectual Property -->
+        <div>
+          <h2 class="text-xl font-semibold mb-2">2. NDA & Intellectual Property</h2>
+          <ul class="list-disc ml-6 space-y-1 text-gray-800">
+            <li><label><input type="checkbox" class="mr-2">Sign the NDA</label></li>
+            <li><label><input type="checkbox" class="mr-2">Acknowledge company ownership of work produced</label></li>
+          </ul>
+        </div>
+        <!-- Section 3: Tools & Accounts Setup -->
+        <div>
+          <h2 class="text-xl font-semibold mb-2">3. Tools & Accounts Setup</h2>
+          <ul class="list-disc ml-6 space-y-1 text-gray-800">
+            <li><label><input type="checkbox" class="mr-2">Set up company email and Teams account</label></li>
+            <li><label><input type="checkbox" class="mr-2">Access GitHub/project tools assigned by mentor</label></li>
+            <li><label><input type="checkbox" class="mr-2">Set up time tracking (Jibble or approved tool)</label></li>
+          </ul>
+        </div>
+        <!-- Add remaining sections here as in your previous HTML ... -->
+<!-- Section 4: Schedule & Hours -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">4. Schedule & Hours</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Confirm weekly availability (30–35 hours)</label></li>
+        <li><label><input type="checkbox" class="mr-2">Note core collaboration hours (2:00 PM – 8:00 PM IST)</label></li>
+        <li><label><input type="checkbox" class="mr-2">Understand flexible hours & deadlines</label></li>
+      </ul>
+    </div>
+
+    <!-- Section 5: Attendance & Leave -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">5. Attendance & Leave</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Review attendance expectations</label></li>
+        <li><label><input type="checkbox" class="mr-2">Learn leave request process</label></li>
+        <li><label><input type="checkbox" class="mr-2">Check public holidays & weekly offs</label></li>
+      </ul>
+    </div>
+
+    <!-- Section 6: Roles & Projects -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">6. Roles & Projects</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Understand assigned tasks & responsibilities</label></li>
+        <li><label><input type="checkbox" class="mr-2">Review project guidelines & mentor contacts</label></li>
+        <li><label><input type="checkbox" class="mr-2">Acknowledge expectations for professionalism & communication</label></li>
+      </ul>
+    </div>
+
+    <!-- Section 7: Training & Mentorship -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">7. Training & Mentorship</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Identify mentor(s) & schedule first check-in</label></li>
+        <li><label><input type="checkbox" class="mr-2">Review learning goals & growth opportunities</label></li>
+      </ul>
+    </div>
+
+    <!-- Section 8: Deliverables & Evaluation -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">8. Deliverables & Evaluation</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Understand submission methods (GitHub/Teams)</label></li>
+        <li><label><input type="checkbox" class="mr-2">Review evaluation criteria</label></li>
+        <li><label><input type="checkbox" class="mr-2">Know feedback schedule</label></li>
+      </ul>
+    </div>
+
+    <!-- Section 9: Code of Conduct -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">9. Code of Conduct</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Read professional communication & ethical behavior rules</label></li>
+        <li><label><input type="checkbox" class="mr-2">Understand remote & office attire expectations</label></li>
+      </ul>
+    </div>
+
+    <!-- Section 10: Certification & Recognition -->
+    <div>
+      <h2 class="text-xl font-semibold mb-2">10. Certification & Recognition</h2>
+      <ul class="list-disc ml-6 space-y-1 text-gray-800">
+        <li><label><input type="checkbox" class="mr-2">Understand eligibility for completion certificate</label></li>
+        <li><label><input type="checkbox" class="mr-2">Learn about recognition & potential full-time opportunities</label></li>
+      </ul>
+    </div>
+
+        <!-- Proceed Button (Hidden initially) -->
+        <div class="text-center mt-6">
+          <button id="proceed-to-form" type="button" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold hidden">
+            Proceed to Onboarding Form
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </section>
+
   <!-- Intern Onboarding Form Page -->
   <section id="intern-form-page" class="page-section hidden">
     <div class="form-container">
       <h2>Intern Onboarding Form</h2>
       <form id="onboarding-form">
-        <!-- Step 1 -->
+        <!-- Steps 1–5 as in your previous HTML -->
+         <!-- Step 1 -->
         <div class="form-step form-step-active">
           <h3>Step 1: Personal Information</h3>
           <label for="fullName">Full Name</label>
@@ -86,7 +200,6 @@
           <label for="eduCertLink">Highest Education Certificate</label>
           <input type="url" id="eduCertLink" name="eduCertLink" placeholder="Paste link" required />
         </div>
-
         <!-- Navigation -->
         <div class="form-navigation">
           <button type="button" id="prev-btn" disabled>Previous</button>
@@ -153,7 +266,7 @@
       <img src="vynedam.png" alt="Logo 2" class="footer-logo" />
     </div>
     <p>&copy; 2025 Sophrion and Vynedam. All Rights Reserved.</p>
-    <p>Address:  Hyderabad, India</p>
+    <p>Address: Hyderabad, India</p>
   </footer>
 
   <script src="app.js"></script>
